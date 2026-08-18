@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小宋的菜单</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3efe6; color: #333; padding-bottom: 90px; }
+        
+        /* 头部设计 */
+        .header { background: #fdfbf7; padding: 25px 20px 20px; text-align: center; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .title { font-size: 26px; font-weight: 800; color: #2c2c2c; letter-spacing: 2px; margin-bottom: 20px; }
+        
+        .profiles { display: flex; justify-content: center; gap: 40px; }
+        .avatar-box { text-align: center; }
+        .avatar-wrap { width: 88px; height: 88px; border-radius: 50%; padding: 3px; background: #dcd6cd; display: inline-block; }
+        .avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .role { font-size: 13px; font-weight: 600; margin-top: 8px; color: #555; }
+
+        /* 导航分类栏 */
+        .nav-tabs { display: flex; justify-content: space-around; background: #fff; margin: 15px 15px 0; padding: 12px 5px; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .tab-item { font-size: 14px; font-weight: 600; color: #666; text-align: center; cursor: pointer; padding: 6px 10px; border-radius: 12px; }
+        .tab-item.active { color: #b33939; background: #fef2f2; }
+
+        /* 菜品列表 */
+        .container { padding: 15px; }
+        .section-title { font-size: 15px; font-weight: bold; color: #b33939; margin: 15px 0 10px; padding-left: 6px; border-left: 3px solid #b33939; }
+        
+        .dish-card { background: #fff; border-radius: 16px; padding: 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .dish-img { width: 75px; height: 75px; border-radius: 12px; object-fit: cover; margin-right: 12px; flex-shrink: 0; }
+        .dish-info { flex-grow: 1; }
+        .dish-name { font-size: 16px; font-weight: bold; color: #2c2c2c; margin-bottom: 4px; }
+        .dish-desc { font-size: 11px; color: #888; margin-bottom: 6px; }
+        .dish-tag { font-size: 10px; color: #e67e22; background: #fff5eb; padding: 2px 6px; border-radius: 6px; display: inline-block; }
+
+        .btn-add { background: #f5f5f5; color: #444; border: none; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #ddd; }
+        .btn-add.selected { background: #b33939; color: #fff; border-color: #b33939; }
+
+        /* 底部固定栏 */
+        .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 -4px 15px rgba(0,0,0,0.05); border-top-left-radius: 20px; border-top-right-radius: 20px; }
+        .cart-text { font-size: 14px; color: #555; }
+        .cart-text span { font-size: 18px; font-weight: bold; color: #b33939; margin: 0 4px; }
+        .btn-submit { background: #1e824c; color: #fff; border: none; padding: 12px 22px; border-radius: 25px; font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部个人信息 -->
+    <div class="header">
+        <div class="title">小宋的菜单</div>
+        <div class="profiles">
+            <div class="avatar-box">
+                <div class="avatar-wrap">
+                    <img class="avatar" src="https://i.postimg.cc/85zPz4C7/image.png" alt="小帆">
+                </div>
+                <div class="role">厨师长：小帆</div>
+            </div>
+            <div class="avatar-box">
+                <div class="avatar-wrap">
+                    <img class="avatar" src="https://i.postimg.cc/Kz8j3L8P/image-2.png" alt="小宋">
+                </div>
+                <div class="role">吃货：小宋</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分类导航栏 -->
+    <div class="nav-tabs">
+        <div class="tab-item active">🍱 湘菜经典</div>
+        <div class="tab-item">🌶️ 辣到爽</div>
+        <div class="tab-item">🍢 长沙小吃</div>
+        <div class="tab-item">🥣 主食/汤</div>
+    </div>
+
+    <!-- 菜单内容 -->
+    <div class="container">
+        <div class="section-title">苍蝇馆子招牌</div>
+
+        <div class="dish-card">
+            <img class="dish-img" src="https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=200&auto=format&fit=crop" alt="剁椒鱼头">
+            <div class="dish-info">
+                <div class="dish-name">剁椒鱼头 🌶️🌶️</div>
+                <div class="dish-desc">双色剁椒，鲜辣浓郁，拌面绝配</div>
+                <div class="dish-tag">招牌必点</div>
+            </div>
+            <button class="btn-add" onclick="toggleDish('剁椒鱼头', this)">加入菜单</button>
+        </div>
+
+        <div class="dish-card">
+            <img class="dish-img" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=200&auto=format&fit=crop" alt="农家小炒肉">
+            <div class="dish-info">
+                <div class="dish-name">农家小炒肉 🌶️</div>
+                <div class="dish-desc">螺丝椒爆炒五花肉，下饭神器</div>
+                <div class="dish-tag">经典下饭</div>
+            </div>
+            <button class="btn-add" onclick="toggleDish('农家小炒肉', this)">加入菜单</button>
+        </div>
+
+        <div class="dish-card">
+            <img class="dish-img" src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=200&auto=format&fit=crop" alt="口味虾">
+            <div class="dish-info">
+                <div class="dish-name">口味虾 🌶️🌶️🌶️</div>
+                <div class="dish-desc">地道长沙味，紫苏汤汁入味</div>
+                <div class="dish-tag">宵夜首选</div>
+            </div>
+            <button class="btn-add" onclick="toggleDish('口味虾', this)">加入菜单</button>
+        </div>
+
+        <div class="dish-card">
+            <img class="dish-img" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=200&auto=format&fit=crop" alt="擂辣椒皮蛋">
+            <div class="dish-info">
+                <div class="dish-name">擂辣椒皮蛋 🌶️</div>
+                <div class="dish-desc">软烂入味，手工擂制</div>
+                <div class="dish-tag">凉拌绝配</div>
+            </div>
+            <button class="btn-add" onclick="toggleDish('擂辣椒皮蛋', this)">加入菜单</button>
+        </div>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <div class="footer-bar">
+        <div class="cart-text">已选 <span id="count">0</span> 道菜</div>
+        <button class="btn-submit" onclick="sendToChef()">发给厨师长点菜 ➔</button>
+    </div>
+
+    <script>
+        let selectedDishes = [];
+
+        function toggleDish(name, btn) {
+            const index = selectedDishes.indexOf(name);
+            if (index > -1) {
+                selectedDishes.splice(index, 1);
+                btn.innerText = "加入菜单";
+                btn.classList.remove("selected");
+            } else {
+                selectedDishes.push(name);
+                btn.innerText = "已选择 ✓";
+                btn.classList.add("selected");
+            }
+            document.getElementById("count").innerText = selectedDishes.length;
+        }
+
+        function sendToChef() {
+            if (selectedDishes.length === 0) {
+                alert("小宋还没选菜呢~ 快选两道想吃的！");
+                return;
+            }
+            const message = "👨‍🍳 厨师长小帆！小宋今天点菜啦：\n" + selectedDishes.map((item, i) => `${i+1}. ${item}`).join('\n') + "\n收到请尽快安排准备开饭！❤️";
+            
+            navigator.clipboard.writeText(message).then(() => {
+                alert("菜单已复制！点击确定跳转微信发给小帆~");
+                window.location.href = "weixin://";
+            }).catch(() => {
+                alert("菜单已选好：\n" + message);
+            });
+        }
+    </script>
+</body>
+</html>
